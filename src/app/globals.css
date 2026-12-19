@@ -1,0 +1,519 @@
+@import "tailwindcss";
+
+@theme {
+  --color-botanical: #243b32;
+  --color-night: #172822;
+  --color-sand: #e9dec8;
+  --color-sea: #8ba8a1;
+  --color-clay: #a96b50;
+  /* Burnt clay darkened until small text and buttons meet 4.5:1. */
+  --color-clay-deep: #874f38;
+  --color-pearl: #f8f5ed;
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni), "Bodoni Moda", Didot, Georgia, serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-pearl);
+    color: var(--color-botanical);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-sand);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* One editorial grid: every section shares these edges and gutters. */
+  .shell {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4.5vw, 3.5rem);
+  }
+
+  .editorial {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(0.5rem, 2.4vw, 2rem);
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  }
+
+  .display-hero,
+  .display-1,
+  .display-2,
+  .display-3,
+  .display-quote,
+  .lede {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  .display-hero {
+    font-size: clamp(2.875rem, 7vw, 6.25rem);
+    letter-spacing: -0.015em;
+    line-height: 1.04;
+  }
+
+  .display-1 {
+    font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+    letter-spacing: -0.012em;
+    line-height: 1.1;
+  }
+
+  .display-2 {
+    font-size: clamp(2rem, 3.2vw, 2.875rem);
+    line-height: 1.12;
+  }
+
+  .display-3 {
+    font-size: 1.625rem;
+    line-height: 1.25;
+  }
+
+  .display-quote {
+    font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+    transition:
+      color 0.45s,
+      border-color 0.45s;
+  }
+
+  .button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fill, var(--color-sand));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .button::after,
+  .link-arrow::after {
+    content: "→" / "";
+    letter-spacing: 0;
+    transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .button:hover::before,
+  .button:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  .button:hover::after,
+  .link-arrow:hover::after {
+    translate: 0.3rem 0;
+  }
+
+  .button:disabled {
+    opacity: 0.45;
+  }
+
+  .button-pearl {
+    background: var(--color-pearl);
+    color: var(--color-botanical);
+  }
+
+  .button-botanical {
+    --fill: var(--color-night);
+    background: var(--color-botanical);
+    color: var(--color-pearl);
+  }
+
+  .button-clay {
+    --fill: #6f3f2c;
+    background: var(--color-clay-deep);
+    color: var(--color-pearl);
+  }
+
+  .button-outline {
+    --fill: var(--color-pearl);
+    border-color: currentColor;
+  }
+
+  .button-outline:hover,
+  .button-outline:focus-visible {
+    color: var(--color-botanical);
+  }
+
+  header:not(.on-dark) .button-outline {
+    --fill: var(--color-botanical);
+  }
+
+  header:not(.on-dark) .button-outline:hover,
+  header:not(.on-dark) .button-outline:focus-visible {
+    color: var(--color-pearl);
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Gentle life in photographs under the pointer. */
+  .lift img {
+    transition: scale 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .lift:hover img {
+      scale: 1.045;
+    }
+  }
+
+  /* A fill-in-the-sentence control in the enquiry card. */
+  .blank {
+    max-width: 100%;
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid var(--color-clay);
+    border-radius: 0;
+    background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 0.45rem center / 0.35rem 0.35rem no-repeat,
+      linear-gradient(-45deg, transparent 50%, currentColor 50%) right 0.1rem center / 0.35rem 0.35rem no-repeat;
+    padding: 0 1.3rem 0 0.15rem;
+    color: var(--color-clay-deep);
+    font: inherit;
+    line-height: 1.6;
+    field-sizing: content;
+    cursor: pointer;
+  }
+
+  .link-quiet {
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size 0.4s;
+  }
+
+  .nav-link:hover {
+    background-size: 100% 1px;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .field-error {
+    color: var(--color-clay-deep);
+  }
+
+  .on-dark .field-error {
+    color: #f2bfa5;
+  }
+
+  .control {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+
+  select.control {
+    background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 0.4rem center / 0.4rem 0.4rem no-repeat,
+      linear-gradient(-45deg, transparent 50%, currentColor 50%) right 0 center / 0.4rem 0.4rem no-repeat;
+  }
+
+  select.control option {
+    color: var(--color-botanical);
+    background: var(--color-pearl);
+  }
+
+  .on-dark .control {
+    color-scheme: dark;
+  }
+
+  .drawer .control {
+    color-scheme: light;
+  }
+
+  input[type="date"].control::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
+  .choice {
+    display: grid;
+    gap: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-botanical) 20%, transparent);
+    padding: 0.75rem;
+    cursor: pointer;
+    transition:
+      border-color 0.3s,
+      background-color 0.3s;
+  }
+
+  .choice:has(:checked) {
+    border-color: var(--color-botanical);
+    background: var(--color-sand);
+  }
+
+  .choice:has(:focus-visible) {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
+  }
+
+  .choice:has(:disabled) {
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+
+  .choice:has(:disabled) img {
+    filter: grayscale(1);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    background: var(--color-pearl);
+    padding: 0.75rem 1rem;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .sheet {
+    width: min(40rem, calc(100% - 1.5rem));
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    border: 0;
+    padding: 0;
+    background: var(--color-pearl);
+  }
+
+  .sheet::backdrop {
+    background: rgb(12 23 19 / 0.65);
+    backdrop-filter: blur(3px);
+  }
+
+  /* Enquiry sheet, mobile menu and the dormant booking drawer are native dialogs. */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(40rem, 100%);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .drawer::backdrop {
+    background: rgb(10 20 18 / 0.6);
+    backdrop-filter: blur(3px);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: var(--color-botanical);
+    color: var(--color-pearl);
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-window {
+    animation: hero-window 1.8s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  .hero-zoom {
+    animation: hero-zoom 9s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+
+  /* Never fully transparent: the words are readable from the first frame. */
+  .hero-line {
+    animation: hero-line 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .drawer[open] {
+    animation: drawer-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sheet[open] {
+    animation: sheet-in 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu[open] {
+    animation: fade-in 0.4s ease;
+  }
+}
+
+/* Wins over inline styles set by Motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] {
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .button::before,
+  .button::after,
+  .link-arrow::after,
+  .lift img {
+    transition: none;
+  }
+
+  .lift:hover img {
+    scale: 1;
+  }
+}
+
+@keyframes hero-window {
+  from {
+    clip-path: inset(11% 9% 11% 9%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1.01);
+  }
+}
+
+@keyframes hero-line {
+  from {
+    opacity: 0.35;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

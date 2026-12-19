@@ -1,0 +1,275 @@
+{
+  "breakfast": {
+    "width": 1752,
+    "height": 897,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/breakfast-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/breakfast-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/breakfast-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/breakfast-1440.webp"
+      },
+      {
+        "width": 1752,
+        "src": "/images/breakfast-1752.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoYAAwAPu1iqU2ppaOiMAgBMB2JZACdMoBOACbbHNbZwAZo8+wjyQAA/tBRrXwlMrUwQ5SUDEjP8UPJFpph7jJ0PccKqjw+tzW9Iz+NO9VO/xgQqQMXacMhpGBhMaO2ySxr2K31SbEOWW0f7XM/MMlshnasuoiURiFCwY4okvBYcb6DUekIgsvi5TlTHQAA"
+  },
+  "dining": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/dining-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/dining-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/dining-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/dining-1440.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/images/dining-1448.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAADQBACdASoYABIAPu1ur1IppiQiqAgBMB2JQA8ZwC7M3IZ1Hatou6aEEKknQYosAAD+6YjH8SN1jUP21+gADU1mW3xmaE26gxErz0DGu72pUOsT0I6Og2Tpz1ds7IRpNNE5Mz/g4VqzpZhP/BwhOHrY9QwnicHNv0yCn1ZN00/MFtdaBB6PClNNarwxWyhI8JokgS70RtUdnYpPi02Uus4I0IOqPj9wVdl2WLaPLXsCsLEdYFgoselBIlDHcivPO9mW9Yi3jgYAs0AA"
+  },
+  "garden-room": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/garden-room-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/garden-room-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/garden-room-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/garden-room-1440.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/images/garden-room-1448.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAQBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQA8Zx5QpU2VVnV63yOqhY+tseWphLuAAAP5JjPO1PGEHoGGXGfPF4+L2lVvSaESkJ0a88SYHsPcQWFJM6+aJvUahAdQKvUcgP/wW7hh/A4OmoJI5JB4y/sdycN1y+XcNc087tW/vdG1QxI41yAIQzvFyDibDnOxh7iVePxHB8OuDQAuUP2yFPE4erQi/Dt8D77xStoRXL4gcAAA="
+  },
+  "hero": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/hero-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/hero-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/hero-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/hero-1440.webp"
+      },
+      {
+        "width": 1672,
+        "src": "/images/hero-1672.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBACdASoYAA4APu1mqk4ppaOiMAgBMB2JbAC7OUAVgCOsPZOK/1cSqZx7AAD+/kr51p4UVThAZilkwc6SexlSNvzQY8PG3cFgrso9W+Fv4tJqMYFIIhQIU9SdGx7APBM8wmZ+glbYWUYiavid3EKJN5XicxLYI0q0dQR6w2VYVdq9D9R9JuSvekwRagAA"
+  },
+  "island": {
+    "width": 1672,
+    "height": 941,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/island-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/island-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/island-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/island-1440.webp"
+      },
+      {
+        "width": 1672,
+        "src": "/images/island-1672.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZACdMoACXcf/KPJ7/+WAAP69ibcRRBdSfJjMqlRQwJHZbFxuZ5EQadm3qh8HkD5Yo0d6FtokaPH79UzckNSQV75MYlu25SrVfBp4eyCkpnS7+VcqmueZtnOUCAvMs0cWrwk0gjDlNV8WXSAAAA=="
+  },
+  "ocean-suite": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/ocean-suite-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/ocean-suite-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/ocean-suite-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/ocean-suite-1440.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/images/ocean-suite-1448.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoYABIAPu1sq1EppaOiqAqpMB2JQBOma0iEAllBFQkjVzwj28lVjU7NeYFk+gAA9AcdwPq1WrQKs4jzhA+26FSitGrESDh/S4lMZzlqjZCHjQOHyFs4/CXBUqlmUVVSq6dNfg6FdtDpZE3zu9oZE2kqj9meOjmt86VOiGtpxHX39qQjbCaaf+f7Z3tb0jrtWpYPzrjVb3RV3h3Rw4zPiipxvKV1oCG5K5/lrmXYKUSuw9NdcVLrmJoVSKj5QAAA"
+  },
+  "pool-villa": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/pool-villa-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/pool-villa-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/pool-villa-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/pool-villa-1440.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/images/pool-villa-1448.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBQCdASoYABIAPu1sqlEppaOiqAqpMB2JYgCxH4Iv/gGOkTos0mw2wN12YZc/U12UxeS4wXUAAP7cftH0wlwZ53QhSGIQOpoKJI6hGibaYlK7gME15xiL2957klwZMHpl4wlWJ2A1YBLqn+M1p0eVJliAyGC09Di9rQ6QeWVdFgitZeeGRz4S3S6sBbvC1Qno7evV3GRVKFlPgPmTgRh10uvLWZ0arYwzcmboE2AMQAAA"
+  },
+  "resort": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/resort-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/resort-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/resort-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/resort-1440.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/images/resort-1448.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADwBQCdASoYABIAPu1ur1KppiQiqAgBMB2JZgCdMoAvXbQQQLXH5KmPSSPwj63IuVaas6XOtb8mAAD+GZVg88Z8c4ok/+Ny1LLnSs7VjTLWlspXoaV42q3o0vQHx+ZZLe3mWrccj5wNzA6P1rfCAmE0QHiWlpGmxGky4P5EzrShmYmdyf0esob8OvU80szEG9Q7RsfGUjx1Fv4fC+l33lm3cNoUPEDJdhGclDJ39apRnyKBEWSL3EPGYdGulGewZC0Blsc6vNfnqsODC6Xpn0qdkhRIKG6XK0MAAA=="
+  },
+  "wellness": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/wellness-480.webp"
+      },
+      {
+        "width": 768,
+        "src": "/images/wellness-768.webp"
+      },
+      {
+        "width": 1080,
+        "src": "/images/wellness-1080.webp"
+      },
+      {
+        "width": 1440,
+        "src": "/images/wellness-1440.webp"
+      },
+      {
+        "width": 1448,
+        "src": "/images/wellness-1448.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAwBQCdASoYABIAPu1ur1IppiQiqAgBMB2JQBOmWYXoAXdgcUMR1GdTa5iZhQHKkmTvmAD+0KYok94m7RQ3gG/vlMsx6sG4Uk8F7adjZ5+XSYhRGK4VoEN4hd31gf+H8UA1qxjdY71iGmpMU2qNZ2GcndCR/76zwdB5Fwhd0nb4i48GxtWARhM7Z9h25cYSjyixnmNL/g/65MurJ3mqoD++3XACZru/QdwnAWJRZQPK6bjl39Ask0aAAAA="
+  },
+  "hero-portrait": {
+    "width": 580,
+    "height": 941,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/hero-portrait-480.webp"
+      },
+      {
+        "width": 580,
+        "src": "/images/hero-portrait-580.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgIBAABXRUJQVlA4IPYAAACQBgCdASoYACcAPu1wq1KppiOipWsxMB2JagCsMw44GDS1Q+/JwPLxzkTp4wlo3r1dTKCW+ul9TrsXBiOAAP710xXBus5HXfMpeF3Ny8seib9zPNuidE9HQPqlAFayDMFSbipQ9+RSVl8/J2q9wew+pkNM0XQOsvnhya2boyFkW9Ij0Ash6w7minkNDnEEuZcmqFl9pMFd+6DmaBLkQ4GNT8udLLouI6Vf3+ArFMCg1zyuYNtc2RfbS6liN10CH2VskxbJUk0KRxoFgmyt+5V30gzaHKom8TqmFmDB7Ml7/peW2UYHz7yT/3CBIH6aveAchSSUrAA="
+  },
+  "arrival": {
+    "width": 544,
+    "height": 680,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/images/arrival-480.webp"
+      },
+      {
+        "width": 544,
+        "src": "/images/arrival-544.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRgQBAABXRUJQVlA4IPgAAACwBgCdASoYAB4APu1qrVCppaQiqAqpMB2JagCdMoMf8XQM94ok9zp6sj/VHi54OJCZq0yrBNaN8xdkO3L5gAD5t3AmCefqGdHdl8YRgsNoajqdbACC8ilH2/VFQqehVsTccRYGr0fdZjBRRsGVF3LlPQoqe9nAZr+EEEgYfB0srg0xBqkaHlKuJR1+QZ6UlZ3TXdJ44NxH9Q6bcV3+/IsVnw8339SYB4m/CTkU91PTpy7iOrg1NOB8ofixG97P065ZcyngWM9iw18devhOjcSWG/azkqt9LB69D8JZakWShErA6oLrtoWHcPgIOJfg4yUQ5LXLFQAAAA=="
+  }
+}
