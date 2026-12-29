@@ -2,7 +2,7 @@
 
 /* Sequence three: each room unveils from its own side of the page. */
 import { formatTHB, ROOMS, type Room } from "@/content/resort";
-import { EnquireButton } from "../enquiry/Enquiry";
+import { BookingLink } from "../enquiry/BookingLink";
 import { Rise, Sequence, Unveil } from "../motion";
 import { Photo } from "../Photo";
 
@@ -51,7 +51,7 @@ function RoomSection({ room, index }: { room: Room; index: number }) {
                 <span className="font-display text-3xl">{formatTHB(room.nightlyRate)}</span>
                 <span className="text-sm">per night</span>
               </p>
-              <EnquireButton roomId={room.id} className={`button mt-6 ${dark ? "button-pearl" : "button-botanical"}`} />
+              <BookingLink roomId={room.id} className={`button mt-6 ${dark ? "button-pearl" : "button-botanical"}`} />
             </Rise>
           </div>
         </Sequence>

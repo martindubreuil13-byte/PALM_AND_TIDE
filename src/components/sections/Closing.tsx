@@ -1,5 +1,5 @@
 import { DISCLOSURE, NAV_LINKS } from "@/content/resort";
-import { EnquireButton } from "../enquiry/Enquiry";
+import { BookingLink } from "../enquiry/BookingLink";
 import { Photo } from "../Photo";
 import { Wordmark } from "../Wordmark";
 
@@ -17,7 +17,7 @@ export function Closing() {
             <br />
             Take your time.
           </h2>
-          <EnquireButton className="button button-pearl mt-10" />
+          <BookingLink className="button button-pearl mt-10" />
         </div>
       </div>
 
@@ -44,7 +44,7 @@ export function Closing() {
       <div className="shell">
         <div className="flex flex-wrap justify-between gap-2 border-t border-pearl/20 py-6 text-xs tracking-wide text-pearl/75">
           <p>Designed by MINDRA.</p>
-          <p>NEST booking integration planned.</p>
+          <p>Demo booking powered by NEST.</p>
         </div>
       </div>
     </footer>

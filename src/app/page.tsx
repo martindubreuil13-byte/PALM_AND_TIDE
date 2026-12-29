@@ -1,4 +1,3 @@
-import { EnquiryProvider } from "@/components/enquiry/Enquiry";
 import { FloatingCta } from "@/components/FloatingCta";
 import { Header } from "@/components/Header";
 import { Closing } from "@/components/sections/Closing";
@@ -11,7 +10,7 @@ import { Story } from "@/components/sections/Story";
 
 export default function Home() {
   return (
-    <EnquiryProvider>
+    <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -26,6 +25,6 @@ export default function Home() {
       </main>
       <Closing />
       <FloatingCta />
-    </EnquiryProvider>
+    </>
   );
 }

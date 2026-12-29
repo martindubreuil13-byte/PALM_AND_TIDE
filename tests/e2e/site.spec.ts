@@ -16,8 +16,7 @@ test.afterEach(async ({ page }) => {
 });
 
 const project = () => test.info().project.name as "desktop" | "tablet" | "mobile";
-const enquiry = (page: Page) => page.getByRole("dialog", { name: /enquire|enquiry/i });
-const blank = (page: Page, name: string) => enquiry(page).getByRole("combobox", { name, exact: true });
+const bookingUrl = "https://nest.mindrasolutions.com/book/palm-and-tide";
 const scrollTo = (page: Page, selector: string) =>
   page.evaluate((target) => document.querySelector(target)!.scrollIntoView({ block: "start", behavior: "instant" }), selector);
 
@@ -34,7 +33,7 @@ test("presents the brand, disclosures and no search indexing", async ({ page }) 
   const footer = page.getByRole("contentinfo");
   await expect(footer).toContainText("fictional resort");
   await expect(footer).toContainText("Designed by MINDRA.");
-  await expect(footer).toContainText("NEST booking integration planned.");
+  await expect(footer).toContainText("Demo booking powered by NEST.");
   await expect(page.getByText(/these are not real guest reviews/)).toHaveCount(1);
 });
 
@@ -44,10 +43,12 @@ test("has no agenda devices", async ({ page }) => {
   expect(text).not.toMatch(/\bI{1,3} \/ III\b/);
 });
 
-test("is a pre-NEST hotel site with no booking controls", async ({ page }) => {
-  test.skip(!!process.env.BOOKING_ENABLED, "Booking has been activated");
+test("links directly to the live NEST demo without fake availability controls", async ({ page }) => {
   await expect(page.locator('input[type="date"]')).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /availability|book|add to your stay|find your stay/i })).toHaveCount(0);
+  const links = page.locator("a[data-booking-link]");
+  expect(await links.count()).toBeGreaterThanOrEqual(6);
+  for (const link of await links.all()) await expect(link).toHaveAttribute("href", bookingUrl);
+  await expect(page.getByRole("contentinfo")).toContainText("test reservations only");
 });
 
 test("gives each room a complete section, alternating sides", async ({ page }) => {
@@ -62,7 +63,7 @@ test("gives each room a complete section, alternating sides", async ({ page }) =
     await expect(section).toContainText(new RegExp(`Sleeps ${room.sleeps}`, "i"));
     await expect(section.getByRole("list", { name: "Amenities" }).getByRole("listitem")).toHaveCount(4);
     await expect(section).toContainText(room.rate);
-    await expect(section.getByRole("button", { name: /Enquire about your stay/ })).toBeVisible();
+    await expect(section.getByRole("link", { name: /Check availability/ })).toBeVisible();
     const image = await section.locator(".lift").boundingBox();
     const copy = await section.locator("[data-room-copy]").boundingBox();
     sides.push(image!.x + image!.width <= copy!.x ? "left" : copy!.x + copy!.width <= image!.x ? "right" : "stacked");
@@ -123,51 +124,14 @@ test("loads all nine approved photographs as optimised WebP", async ({ page }) =
   }
 });
 
-test("carries the chosen room into the enquiry", async ({ page }) => {
+test("room CTAs go to the same real property booking page", async ({ page }) => {
   for (const room of ROOMS) {
-    const opener = page.getByRole("button", { name: new RegExp(`^Enquire about your stay ?: ${room.name}$`) });
-    await opener.click();
-    await expect(blank(page, "Room")).toHaveValue(room.id);
-    await expect(enquiry(page).getByRole("heading", { name: "Enquire about your stay" })).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(enquiry(page)).toBeHidden();
-    await expect(opener).toBeFocused();
+    await expect(page.getByRole("link", { name: new RegExp(`Check availability: ${room.name}`) })).toHaveAttribute("href", bookingUrl);
   }
+  await expect(page.locator("#hero").getByRole("link", { name: "Book your stay" })).toHaveAttribute("href", bookingUrl);
 });
 
-test("completes a simulated enquiry that sends and stores nothing", async ({ page }) => {
-  const sent: string[] = [];
-  page.on("request", (request) => {
-    const local = request.url().startsWith("http://localhost") || request.url().startsWith("data:");
-    if (!local || request.method() !== "GET") sent.push(request.url());
-  });
-
-  await page.locator("#hero").getByRole("button", { name: "Enquire about your stay" }).click();
-  await expect(blank(page, "Room")).toHaveValue("");
-  await expect(enquiry(page)).toContainText("Nothing is sent or stored");
-  await expect(enquiry(page).locator("input, textarea")).toHaveCount(0);
-
-  await blank(page, "Room").selectOption("ocean-suite");
-  await blank(page, "Guests").selectOption("3");
-  await blank(page, "Month").selectOption("March");
-  await blank(page, "Occasion").selectOption("a honeymoon");
-  await enquiry(page).getByRole("button", { name: "Send sample enquiry" }).click();
-
-  await expect(enquiry(page)).toContainText("An enquiry for 3 guests, in the Ocean Suite, sometime in March, for a honeymoon.");
-  await expect(enquiry(page)).toContainText("nothing was sent or stored");
-  expect(sent).toEqual([]);
-  expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
-});
-
-test("never offers more guests than a room sleeps", async ({ page }) => {
-  await page.getByRole("button", { name: /Private Pool Villa$/ }).click();
-  await blank(page, "Guests").selectOption("4");
-  await blank(page, "Room").selectOption("garden-room");
-  await expect(blank(page, "Guests")).toHaveValue("2");
-  await expect(blank(page, "Guests").locator("option")).toHaveCount(2);
-});
-
-test("navigation reaches a chapter and can open an enquiry", async ({ page }) => {
+test("navigation reaches a chapter and links to NEST", async ({ page }) => {
   const compact = project() !== "desktop";
   if (compact) await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("navigation", { name: compact ? "Mobile" : "Main" }).getByRole("link", { name: "The island" }).click();
@@ -175,11 +139,10 @@ test("navigation reaches a chapter and can open an enquiry", async ({ page }) =>
 
   if (compact) {
     await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: "Enquire about your stay" }).click();
+    await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Check availability" })).toHaveAttribute("href", bookingUrl);
   } else {
-    await page.locator("header").getByRole("button", { name: "Enquire about your stay" }).click();
+    await expect(page.locator("header").getByRole("link", { name: "Check availability" }).first()).toHaveAttribute("href", bookingUrl);
   }
-  await expect(enquiry(page)).toBeVisible();
 });
 
 test("keeps one enquiry button within reach, without doubling up", async ({ page }) => {
@@ -190,7 +153,7 @@ test("keeps one enquiry button within reach, without doubling up", async ({ page
     await scrollTo(page, "#garden-room-title");
     await expect(floating).toHaveCount(0);
   } else {
-    await expect(page.locator("header").getByRole("button", { name: "Enquire about your stay" })).toBeInViewport();
+    await expect(page.locator("header").getByRole("link", { name: "Check availability" }).first()).toBeInViewport();
     await expect(floating).toBeHidden();
   }
 });
@@ -253,9 +216,4 @@ test("has no detectable WCAG A/AA violations", async ({ page }) => {
   };
   expect(await audit()).toEqual([]);
 
-  await page.getByRole("button", { name: /Ocean Suite$/ }).click();
-  await expect(enquiry(page)).toBeVisible();
-  expect(await audit()).toEqual([]);
-  await enquiry(page).getByRole("button", { name: "Send sample enquiry" }).click();
-  expect(await audit()).toEqual([]);
 });
