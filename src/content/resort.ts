@@ -158,7 +158,7 @@ export const IMPRESSIONS = [
 ];
 
 export const DISCLOSURE =
-  "Palm & Tide is a fictional resort, created by MINDRA as a hospitality design showcase. Photography is AI-generated; rooms, rates and guest quotes are invented. Nothing can be booked or bought, and sample enquiries are neither sent nor stored.";
+  "Palm & Tide is a fictional resort, created by MINDRA as a hospitality design showcase. Photography is AI-generated; rooms, rates and guest quotes are invented. The booking links open a live NEST demonstration. Bookings are test reservations only, not real accommodation; sample prices on this showcase are illustrative.";
 
 export function formatTHB(amount: number): string {
   return `THB ${amount.toLocaleString("en-US")}`;

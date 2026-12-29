@@ -2,9 +2,9 @@
 
 *A quieter kind of luxury.* A **fictional** boutique resort on Koh Samui, built by
 MINDRA to demonstrate bespoke hospitality website design. It shows the hotel site
-**before** NEST booking integration: visitors can send a simulated enquiry, not
-book. Rooms, rates, guest quotes and photography are invented
-or AI-generated. Nothing can be booked or bought.
+connected to the live NEST demonstration booking page. The booking links open
+NEST directly; reservations are for demonstration only, not real accommodation.
+Rooms, showcase rates, guest quotes and photography are invented or AI-generated.
 
 ## Run
 

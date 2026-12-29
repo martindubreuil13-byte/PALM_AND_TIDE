@@ -1,6 +1,6 @@
 /* Sequence one: the cinematic reveal. CSS only, so it runs before scripts load. */
 import manifest from "@/content/images.generated.json";
-import { EnquireButton } from "../enquiry/Enquiry";
+import { BookingLink } from "../enquiry/BookingLink";
 import { srcSetFor } from "../Photo";
 
 const HEADLINE = ["Somewhere,", "time moves", "differently."];
@@ -39,7 +39,7 @@ export function Hero() {
           <div>
             <p className="lede">A quieter kind of luxury.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <EnquireButton className="button button-pearl" />
+              <BookingLink className="button button-pearl">Book your stay</BookingLink>
               <a href="#stay" className="link-arrow">
                 View the rooms
               </a>

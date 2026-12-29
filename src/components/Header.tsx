@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { NAV_LINKS } from "@/content/resort";
-import { EnquireButton } from "./enquiry/Enquiry";
+import { BookingLink } from "./enquiry/BookingLink";
 import { useScrollFlag } from "./hooks";
 import { Wordmark } from "./Wordmark";
 
@@ -29,7 +29,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-5">
-          <EnquireButton className="button button-outline hidden md:inline-flex" />
+          <BookingLink className="button button-outline hidden md:inline-flex" />
           <button type="button" className="eyebrow py-3 xl:hidden" aria-haspopup="dialog" onClick={() => menuRef.current?.showModal()}>
             Menu
           </button>
@@ -51,7 +51,7 @@ export function Header() {
               </a>
             ))}
           </nav>
-          <EnquireButton className="button button-pearl w-full" onOpen={closeMenu} />
+          <BookingLink className="button button-pearl w-full" onOpen={closeMenu} />
         </div>
       </dialog>
     </header>

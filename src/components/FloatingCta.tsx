@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { EnquireButton } from "./enquiry/Enquiry";
+import { BookingLink } from "./enquiry/BookingLink";
 import { useScrollFlag } from "./hooks";
 
 /**
  * Phones only: wider screens keep the header button. Persistent but polite,
  * absent over the hero and closing invitation, and whenever the page already
- * shows an enquiry button.
+ * shows a booking link.
  */
 export function FloatingCta() {
   const visible = useScrollFlag(() => {
@@ -19,7 +19,7 @@ export function FloatingCta() {
       // 80px: a button tucked behind the header does not count.
       return box.bottom > 80 && box.top < window.innerHeight;
     };
-    if (Array.from(document.querySelectorAll('main [aria-haspopup="dialog"]')).some(onScreen)) return false;
+    if (Array.from(document.querySelectorAll('main [data-booking-link]')).some(onScreen)) return false;
     return hero.getBoundingClientRect().bottom < 80 && closing.getBoundingClientRect().top > window.innerHeight * 0.7;
   });
 
@@ -34,7 +34,7 @@ export function FloatingCta() {
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.4 }}
         >
-          <EnquireButton className="button button-botanical w-full shadow-xl ring-1 shadow-black/20 ring-pearl/30" />
+          <BookingLink className="button button-botanical w-full shadow-xl ring-1 shadow-black/20 ring-pearl/30" />
         </motion.div>
       )}
     </AnimatePresence>
